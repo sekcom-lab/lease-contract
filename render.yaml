@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: lease-contract-platform
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: TZ
+        value: Asia/Bangkok
+      - key: SIGNED_URL_TTL_SECONDS
+        value: "600"
+      - key: SIGNING_LINK_EXPIRE_MINUTES
+        value: "10080"
+      - key: STORAGE_PROVIDER
+        value: supabase
+      - key: PDF_FONT_DIR
+        value: /usr/share/fonts/truetype/sarabun
+      # Neon PostgreSQL (database: lease_db, sslmode=require enforced)
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      # Supabase Private Storage (when STORAGE_PROVIDER=supabase)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: lease-private
+      # Cloudflare R2 Private Storage (when STORAGE_PROVIDER=r2)
+      - key: R2_ENDPOINT_URL
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        value: lease-private

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Next.js / Frontend (web/)
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+web/.env.local
+web/.env.*.local
+web/npm-debug.log*
+web/tsconfig.tsbuildinfo
+
+# Generated & Temporary Artifacts
+.local_storage/
+*.pdf
+*.sql.gz
+*.dump
+tmp/
+temp/
+logs/
+*.log
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
